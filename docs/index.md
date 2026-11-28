@@ -59,7 +59,8 @@ graph LR
 ./mvnw -Dtest=ComponentStoryRunner test
 ```
 
-HTML reports are written to `target/jbehave/view/` after every run.
+HTML reports are written to `target/jbehave/view/` after every run. On `main`
+builds they are also published inside this site — see [Test Reports](reports.md).
 
 ## Toolchain
 

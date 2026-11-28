@@ -31,7 +31,7 @@ graph TD
     PUSH --> C[component: ComponentStoryRunner]
     PUSH --> R[regression: RegressionStoryRunner]
     PUSH --> I[integration: IntegrationStoryRunner]
-    S & C & R & I --> P[publish-reports<br/>merge artifacts → public/]
+    S & C & R & I --> P["publish-docs<br/>mkdocs build + merge reports<br/>→ site/"]
     P --> D[deploy-pages<br/>GitHub Pages]
 ```
 
@@ -66,23 +66,53 @@ The `junit` job deliberately selects only classic test classes:
 
 (`*StoryRunner` names don't match those globs.)
 
-## Published reports — GitHub Pages
+## Published site — one site for docs and reports
 
-On `main` builds only, `publish-reports` downloads all four suite artifacts
-and assembles one static site:
+On `main` builds only, the `publish-docs` job produces a **single GitHub
+Pages site** containing both this documentation and the JBehave reports:
+
+```yaml
+publish-docs:
+  needs: [smoke, component, regression, integration]
+  steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+        cache: "pip"
+        cache-dependency-path: docs/requirements.txt
+    - run: pip install -r docs/requirements.txt
+    - uses: actions/download-artifact@v4      # ← the four *-jbehave-reports artifacts
+      with: { path: artifacts }
+    - run: mkdocs build --clean               # docs/ → site/
+    - run: |                                  # merge reports under /reports/
+        for dir in artifacts/*-jbehave-reports; do
+          suite=$(basename "$dir"); suite=${suite%-jbehave-reports}
+          mkdir -p "site/reports/$suite"
+          cp -R "$dir"/* "site/reports/$suite"/
+        done
+    - uses: actions/upload-pages-artifact@v3
+      with: { path: site }
+```
+
+The resulting site layout:
 
 ```
-public/
-├── index.html            # landing page w/ build timestamps (UTC/Seattle/Bangalore)
-├── smoke/view/index.html
-├── component/view/index.html
-├── regression/view/index.html
-└── integration/view/index.html
+site/                       # published to GitHub Pages
+├── index.html              # this documentation site (Material theme)
+├── reports/
+│   ├── index.html          # the [Test Reports](../reports.md) page
+│   ├── smoke/view/index.html
+│   ├── component/view/index.html
+│   ├── regression/view/index.html
+│   └── integration/view/index.html
+└── ...other doc pages
 ```
 
-Then `deploy-pages` pushes it live via `upload-pages-artifact` +
-`deploy-pages` actions. Net effect: **the latest BDD results are always one
-click away** for the whole team — living documentation that publishes itself.
+The [Test Reports](../reports.md) page links straight into each suite's
+report — **the docs and the living test output are the same site**, no second
+landing page to maintain. `deploy-pages` then publishes `site/` via
+`actions/deploy-pages`.
 
 ## Why the design works
 
