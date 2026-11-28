@@ -1,0 +1,83 @@
+site_name: BDD & Testing Guide — springboot-jBehave-BDD
+site_description: >-
+  Testing theory, BDD fundamentals, and a guided tour of every test type
+  implemented in the springboot-jBehave-BDD repository.
+site_author: bookstore team
+repo_url: https://github.com/
+docs_dir: docs
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep purple
+      accent: deep purple
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep purple
+      accent: deep purple
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.indexes
+    - toc.integrate
+    - content.code.copy
+    - content.action.view
+    - search.suggest
+    - search.highlight
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - Theory:
+      - Testing Fundamentals: theory/testing-fundamentals.md
+      - Behavior-Driven Development: theory/bdd.md
+  - Types of Testing:
+      - Unit Testing: testing-types/unit-testing.md
+      - Component Testing: testing-types/component-testing.md
+      - Integration Testing: testing-types/integration-testing.md
+      - Smoke Testing: testing-types/smoke-testing.md
+      - Regression Testing: testing-types/regression-testing.md
+      - Acceptance & End-to-End: testing-types/acceptance-e2e.md
+      - Other Test Types: testing-types/other-types.md
+  - JBehave in this Repo:
+      - Anatomy of a JBehave Test: jbehave/anatomy.md
+      - Repository Tour: jbehave/repo-tour.md
+      - Data-Driven Testing: jbehave/data-driven.md
+      - Spring + JBehave Integration: jbehave/spring-integration.md
+  - Guides:
+      - Running the Tests: guides/running-tests.md
+      - Reports & CI/CD: guides/reports-ci.md
+      - Best Practices: guides/best-practices.md
