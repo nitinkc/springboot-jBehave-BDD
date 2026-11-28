@@ -3,7 +3,7 @@ site_description: >-
   Testing theory, BDD fundamentals, and a guided tour of every test type
   implemented in the springboot-jBehave-BDD repository.
 site_author: bookstore team
-repo_url: https://github.com/
+repo_url: https://github.com/nitinkc/springboot-jBehave-BDD.git
 docs_dir: docs
 
 theme:
